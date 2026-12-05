@@ -1,5 +1,6 @@
 ﻿using System.Runtime.Serialization;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Tellurian.Geospatial.Tests;
 
@@ -17,14 +18,11 @@ static class SerializationTester<T>
 
     public static T? JsonSerializeAndDeserialize(T value)
     {
-        var json = JsonSerializer.Serialize(value, Options);
-        return JsonSerializer.Deserialize<T>(json, Options);
+        var json = JsonSerializer.Serialize(value, TypeInfo);
+        return JsonSerializer.Deserialize(json, TypeInfo);
     }
 
-    private static JsonSerializerOptions Options =>
-        new()
-        {
-                // Good that serialization and deserialization does not require special options.
-            };
+    private static JsonTypeInfo<T> TypeInfo =>
+        (JsonTypeInfo<T>?)GeospatialJsonSerializerContext.Default.GetTypeInfo(typeof(T)) ??
+        throw new InvalidOperationException($"{typeof(T).Name} is missing in {nameof(GeospatialJsonSerializerContext)}.");
 }
-

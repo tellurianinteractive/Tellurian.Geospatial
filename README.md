@@ -1,4 +1,4 @@
-# Tellurian.Geospatial
+﻿# Tellurian.Geospatial
 
 [![NuGet](https://img.shields.io/nuget/v/Tellurian.Geospatial.svg)](https://www.nuget.org/packages/Tellurian.Geospatial/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -12,6 +12,7 @@ A strongly-typed, high-performance .NET library for geospatial calculations.
 - Transform between geodetic (lat/lon) and planar grid coordinates (UTM, SWEREF99, RT90)
 - Define geofences with circular and polygonal surfaces
 - Full serialization support (System.Text.Json and DataContractSerializer)
+- Trimming and Native AOT compatible, with a source generated `JsonSerializerContext`
 
 ## Installation
 
@@ -113,6 +114,21 @@ Both implement `Includes(Position)` to check if a point is inside the boundary.
 The default `HaversineDistanceCalculator` is optimized for tracking applications (accurate to decimeters).
 Implement `IDistanceCalculator` for custom algorithms.
 
+## Native AOT and Trimming
+
+The library is marked `IsAotCompatible` and has no external dependencies.
+For reflection-free JSON serialization, use the source generated `GeospatialJsonSerializerContext`:
+
+```csharp
+var json = JsonSerializer.Serialize(position, GeospatialJsonSerializerContext.Default.Position);
+var restored = JsonSerializer.Deserialize(json, GeospatialJsonSerializerContext.Default.Position);
+
+// Or combine it with your own context:
+options.TypeInfoResolverChain.Add(GeospatialJsonSerializerContext.Default);
+```
+
+`DataContractSerializer` is not supported by Native AOT. Use System.Text.Json in AOT applications.
+
 ## Requirements
 
 - .NET 9.0 or .NET 10.0
@@ -130,6 +146,15 @@ MIT License - see [LICENSE](LICENSE) for details.
 ---
 
 ## Release Notes
+
+### 2.8.0
+- Native AOT and trimming compatible (`IsAotCompatible`), verified with no trim or AOT analyzer warnings
+- New `GeospatialJsonSerializerContext` for source generated, reflection-free System.Text.Json serialization.
+  The JSON format is unchanged
+- Removed the unintended package dependency on `Microsoft.CodeAnalysis.CSharp`; the package now has no dependencies
+
+### 2.7.1
+- `Angle.IsBetween(lower, upper)` added. Handles ranges that wrap around 0° (e.g. 315° to 45°)
 
 ### 2.7.0
 - .NET 10 support (while still supporting .NET 9)

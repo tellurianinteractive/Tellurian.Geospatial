@@ -4,6 +4,8 @@
     <AssemblyName>Tellurian.Geospatial.Tests</AssemblyName>
     <RootNamespace>Tellurian.Geospatial.Tests</RootNamespace>
     <IsPackable>false</IsPackable>
+    <!-- Only source generated JSON (GeospatialJsonSerializerContext) is allowed, as in Native AOT applications. -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeCoverage" Version="18.0.1" />

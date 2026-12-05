@@ -9,7 +9,7 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Description>Object model for geospatial calculations and transformations.</Description>
 		<PackageReleaseNotes>
-			Angle.IsBetween() added. See README.
+			Native AOT and trimming compatible. Source generated GeospatialJsonSerializerContext added for reflection-free JSON. Unintended dependency on Microsoft.CodeAnalysis.CSharp removed. See README.
 		</PackageReleaseNotes>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<RepositoryUrl>https://github.com/tellurianinteractive/Tellurian.Geospatial.git</RepositoryUrl>
@@ -19,8 +19,9 @@
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<EmbedUntrackedSources>true</EmbedUntrackedSources>
 		<DebugType>portable</DebugType>
-		<PackageTags>position latitude longitude speed distance spatial wgs84 grs80 utm sweref euref etrs map projection transformation</PackageTags>
+		<PackageTags>aot position latitude longitude speed distance spatial wgs84 grs80 utm sweref euref etrs map projection transformation</PackageTags>
 		<EnableNETAnalyzers>true</EnableNETAnalyzers>
+		<IsAotCompatible>true</IsAotCompatible>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 		<PackageReadmeFile>README.md</PackageReadmeFile>

@@ -50,6 +50,14 @@ public class PositionTests
     }
 
     [TestMethod]
+    public void JsonSerializationAndDeserializationOfArrayWorks()
+    {
+        Position[] target = [Position.FromDegrees(45, 135), Position.FromDegrees(-33.9, 151.2)];
+        var actual = SerializationTester<Position[]>.JsonSerializeAndDeserialize(target);
+        CollectionAssert.AreEqual(target, actual);
+    }
+
+    [TestMethod]
     public void ToStringWorks()
     {
         var target = Position.FromDegrees(45.1, 135.123456);
