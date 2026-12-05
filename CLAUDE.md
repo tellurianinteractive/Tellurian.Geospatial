@@ -23,7 +23,7 @@ dotnet run -c Release --project Tellurian.Geospatial.Benchmarks/Tellurian.Geospa
 
 ## Project Structure
 
-- **Tellurian.Geospatial** - Main library (targets .NET 9/10, generates NuGet package)
+- **Tellurian.Geospatial** - Main library (targets .NET 10/11, generates NuGet package)
 - **Tellurian.Geospatial.Tests** - MSTest unit tests
 - **Tellurian.Geospatial.Benchmarks** - BenchmarkDotNet performance tests
 

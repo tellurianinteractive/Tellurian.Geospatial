@@ -17,8 +17,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            9.0.x
             10.0.x
+            11.0.x
 
       - name: Restore dependencies
         run: dotnet restore Tellurian.Geospatial.slnx
@@ -41,8 +41,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            9.0.x
             10.0.x
+            11.0.x
 
       - name: Extract version from Directory.Build.props
         id: version

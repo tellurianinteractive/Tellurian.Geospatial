@@ -131,7 +131,7 @@ options.TypeInfoResolverChain.Add(GeospatialJsonSerializerContext.Default);
 
 ## Requirements
 
-- .NET 9.0 or .NET 10.0
+- .NET 10.0 or .NET 11.0
 
 ## References
 
@@ -148,6 +148,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 ## Release Notes
 
 ### 2.8.0
+- .NET 11 support. .NET 9 is no longer supported by Microsoft and has been removed; targets are now .NET 10 and .NET 11
 - Native AOT and trimming compatible (`IsAotCompatible`), verified with no trim or AOT analyzer warnings
 - New `GeospatialJsonSerializerContext` for source generated, reflection-free System.Text.Json serialization.
   The JSON format is unchanged

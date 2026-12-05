@@ -9,7 +9,7 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Description>Object model for geospatial calculations and transformations.</Description>
 		<PackageReleaseNotes>
-			Native AOT and trimming compatible. Source generated GeospatialJsonSerializerContext added for reflection-free JSON. Unintended dependency on Microsoft.CodeAnalysis.CSharp removed. See README.
+			.NET 11 support, .NET 9 removed. Native AOT and trimming compatible. Source generated GeospatialJsonSerializerContext added for reflection-free JSON. Unintended dependency on Microsoft.CodeAnalysis.CSharp removed. See README.
 		</PackageReleaseNotes>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<RepositoryUrl>https://github.com/tellurianinteractive/Tellurian.Geospatial.git</RepositoryUrl>
