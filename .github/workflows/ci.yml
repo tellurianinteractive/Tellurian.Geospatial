@@ -1,10 +1,10 @@
 name: CI
 
-# Builds and tests pull requests. Publishing happens in publish.yml.
+# Builds and tests every push and pull request. Publishing happens in publish.yml.
 
 on:
+  push:
   pull_request:
-    branches: [master]
 
 permissions:
   contents: read

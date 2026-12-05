@@ -145,22 +145,29 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-## Release Notes
+## Release 2.8.0
+Released 2026-12-05
 
-### 2.8.0
 - .NET 11 support. .NET 9 is no longer supported by Microsoft and has been removed; targets are now .NET 10 and .NET 11
 - Native AOT and trimming compatible (`IsAotCompatible`), verified with no trim or AOT analyzer warnings
 - New `GeospatialJsonSerializerContext` for source generated, reflection-free System.Text.Json serialization.
   The JSON format is unchanged
 - Removed the unintended package dependency on `Microsoft.CodeAnalysis.CSharp`; the package now has no dependencies
 
-### 2.7.1
+## Release 2.7.1
+Released 2026-01-02
+
 - `Angle.IsBetween(lower, upper)` added. Handles ranges that wrap around 0° (e.g. 315° to 45°)
 
-### 2.7.0
+## Release 2.7.0
+Released 2026-01-01
+
 - .NET 10 support (while still supporting .NET 9)
 
-### Breaking Changes (2.5.0+)
+## Release 2.5.0
+Released 2022-08-12
+
+Breaking changes:
 - `ToString()` output changed for Angle, Latitude, Longitude, Position, Vector, and Stretch
 - Public constructors removed - use static factory methods (e.g., `Position.FromDegrees()`)
 - Equality comparisons now respect comparison tolerance
